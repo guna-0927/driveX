@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Booking - DriveX</title>
+
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+    <div class="logo">🚗 DriveX</div>
+
+    <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="vehicles.html">Vehicles</a>
+    </div>
+</nav>
+
+<!-- BOOKING SECTION -->
+<section class="booking">
+
+    <h2 class="title">Booking Details</h2>
+
+    <div class="booking-box">
+
+        <!-- VEHICLE IMAGE -->
+        <img id="vehicleImg" class="vehicle-img" 
+             onerror="this.src='images/default.jpg'">
+
+        <!-- DETAILS -->
+        <div class="booking-info">
+        <p><strong>Vehicle:</strong> <span id="vehicleName"></span></p>
+        <p><strong>Price per day:</strong> ₹<span id="price"></span></p>
+        </div>
+        <!-- INPUT -->
+        <div class ="booking-input">
+        <label>Enter Number of Days:</label>
+        <input 
+            type="number" 
+            id="days" 
+            placeholder="Enter number of days"
+            min="1"
+        >
+        </div>
+        <!-- TOTAL -->
+        <h3>Total Amount: ₹<span id="total">0</span></h3>
+
+        <!-- BUTTON -->
+        <button id="payBtn" disabled>Proceed to Payment</button>
+
+    </div>
+
+</section>
+
+<!-- SCRIPT -->
+<script src="script.js"></script>
+
+<script>
+// ===============================
+// ⚡ PAGE-SPECIFIC LOGIC
+// ===============================
+
+// Enable calculation + button control
+const daysInput = document.getElementById("days");
+const totalEl = document.getElementById("total");
+const payBtn = document.getElementById("payBtn");
+const priceEl = document.getElementById("price");
+
+// Auto update total
+daysInput.addEventListener("input", () => {
+
+    const days = parseInt(daysInput.value) || 0;
+    const price = parseInt(priceEl.innerText) || 0;
+
+    const total = days > 0 ? days * price : 0;
+
+    totalEl.innerText = total;
+
+    // Enable button only if valid
+    payBtn.disabled = total === 0;
+});
+
+
+// Redirect to payment
+payBtn.addEventListener("click", () => {
+    App.goToPayment();
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Bikes - DriveX</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+    <div class="logo">🏍️ DriveX</div>
+
+    <div class="nav-links">
+        <button onclick="showSection('home')">Home</button>
+        <button onclick="goToVehicles()">Vehicles</button>
+    </div>
+</nav>
+
+<!-- TITLE -->
+<h2 style="text-align:center; margin-top:20px;">Available Bikes</h2>
+
+<!-- SEARCH -->
+<div class="filter-bar">
+    <input type="text" id="search" placeholder="Search bike..." onkeyup="searchVehicle()">
+</div>
+
+<!-- VEHICLE GRID -->
+<div class="vehicle-container">
+
+    <div class="vehicle-card" data-type="bike">
+        <img src="images/royalenfield.jpg">
+        <h3>Royal Enfield</h3>
+        <p>₹1500/day</p>
+        <button onclick="book('Royal Enfield',1500,'images/royalenfield.jpg')">Book</button>
+    </div>
+
+    <div class="vehicle-card" data-type="bike">
+        <img src="images/duke.jpg">
+        <h3>KTM Duke</h3>
+        <p>₹2000/day</p>
+        <button onclick="book('KTM Duke',2000,'images/duke.jpg')">Book</button>
+    </div>
+
+    <div class="vehicle-card" data-type="bike">
+        <img src="images/r15.jpg">
+        <h3>Yamaha R15</h3>
+        <p>₹1800/day</p>
+        <button onclick="book('Yamaha R15',1800,'images/r15.jpg')">Book</button>
+    </div>
+
+    <div class="vehicle-card" data-type="bike">
+        <img src="images/pulsar.jpg">
+        <h3>Pulsar</h3>
+        <p>₹1600/day</p>
+        <button onclick="book('Pulsar',1600,'images/pulsar.jpg')">Book</button>
+    </div>
+
+    <div class="vehicle-card" data-type="bike">
+        <img src="images/activa.jpg">
+        <h3>Activa</h3>
+        <p>₹800/day</p>
+        <button onclick="book('Activa',800,'images/activa.jpg')">Book</button>
+    </div>
+
+</div>
+
+<!-- BACK BUTTON -->
+<div style="text-align:center; margin:20px;">
+    <button onclick="goToVehicles()" class="btn">⬅ Back to Vehicles</button>
+</div>
+
+<!-- SCRIPT -->
+<script src="script.js"></script>
+
+</body>
+</html>

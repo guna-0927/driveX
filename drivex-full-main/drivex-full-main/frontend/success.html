@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Booking Successful - DriveX</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<section class="success">
+
+    <div class="success-box">
+
+        <h1>✅ Booking Confirmed!</h1>
+
+        <p class="msg">Your vehicle has been successfully booked.</p>
+
+        <div class="details">
+            <p><strong>Vehicle:</strong> <span id="vehicle"></span></p>
+            <p><strong>Amount Paid:</strong> ₹<span id="amount"></span></p>
+            <p><strong>Payment Method:</strong> <span id="method"></span></p>
+        </div>
+
+        <p class="redirect">Redirecting to home page...</p>
+
+        <button onclick="goHome()" class="btn">Go to Home</button>
+
+    </div>
+
+</section>
+
+<script>
+
+// GET DATA FROM URL
+const params = new URLSearchParams(window.location.search);
+
+document.getElementById("vehicle").innerText = params.get("name");
+document.getElementById("amount").innerText = params.get("total");
+document.getElementById("method").innerText = params.get("method");
+
+// AUTO REDIRECT
+setTimeout(() => {
+    window.location.href = "index.html";
+}, 3000);
+
+// BUTTON
+function goHome(){
+    window.location.href = "index.html";
+}
+
+</script>
+<script src="script.js"></script>
+
+</body>
+</html>

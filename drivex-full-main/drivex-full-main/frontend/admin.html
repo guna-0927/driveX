@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>DriveX Admin</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+    font-family: Arial;
+    background: #0f172a;
+    color: white;
+}
+
+/* NAVBAR */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    padding: 15px 30px;
+    background: #020617;
+}
+
+.logo {
+    color: #22c55e;
+    font-size: 22px;
+}
+
+button {
+    padding: 8px 15px;
+    background: #22c55e;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+/* SECTIONS */
+.section {
+    margin: 30px;
+}
+
+.card {
+    background: #1e293b;
+    padding: 15px;
+    border-radius: 10px;
+    margin: 10px 0;
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+    <div class="logo">DriveX Admin</div>
+    <button onclick="logout()">Logout</button>
+</div>
+
+<!-- BOOKINGS -->
+<div class="section">
+    <h2>📜 Bookings</h2>
+    <div id="bookings"></div>
+</div>
+
+<!-- HOSTS -->
+<div class="section">
+    <h2>🏠 Hosts</h2>
+    <div id="hosts"></div>
+</div>
+
+<script>
+
+// 🔐 ADMIN CHECK (simple)
+if (localStorage.getItem("username") !== "admin") {
+    alert("Not authorized");
+    window.location.href = "index.html";
+}
+
+// LOAD BOOKINGS
+function loadBookings() {
+    fetch("http://127.0.0.1:8080/bookings")
+    .then(res => res.json())
+    .then(data => {
+
+        const container = document.getElementById("bookings");
+
+        container.innerHTML = data.map(b => `
+            <div class="card">
+                🚗 ${b.vehicle} <br>
+                ₹${b.amount} <br>
+                ${b.method} <br>
+                <button onclick="deleteBooking('${b.id}')">Delete</button>
+            </div>
+        `).join("");
+    });
+}
+
+// LOAD HOSTS
+function loadHosts() {
+    fetch("http://127.0.0.1:8080/hosts")
+    .then(res => res.text())
+    .then(data => {
+
+        const container = document.getElementById("hosts");
+
+        const hosts = data.split("\n").filter(x => x);
+
+        container.innerHTML = hosts.map(h => `
+            <div class="card">
+                ${h}
+            </div>
+        `).join("");
+    });
+}
+
+// DELETE BOOKING
+function deleteBooking(id) {
+    fetch("http://127.0.0.1:8080/deleteOne", {
+        method: "POST",
+        body: JSON.stringify({ id: id })
+    })
+    .then(() => {
+        alert("Deleted");
+        loadBookings();
+    });
+}
+
+// LOGOUT
+function logout() {
+    localStorage.clear();
+    window.location.href = "auth.html";
+}
+
+// INIT
+loadBookings();
+loadHosts();
+
+</script>
+<script src="script.js"></script>
+
+</body>
+</html>

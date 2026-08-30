@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>DriveX Login</title>
+
+<style>
+body {
+    font-family: Arial;
+    background: linear-gradient(to right, #1e3c72, #2a5bd7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.box {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    width: 320px;
+    text-align: center;
+}
+
+input {
+    width: 90%;
+    padding: 10px;
+    margin: 10px 0;
+}
+
+button {
+    width: 100%;
+    padding: 10px;
+    background: #2a5bd7;
+    color: white;
+    border: none;
+    border-radius: 8px;
+}
+
+h2 {
+    margin-bottom: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+
+    <h2>Login</h2>
+
+    <!-- USERNAME -->
+    <input type="text" id="username" placeholder="Enter Username">
+
+    <!-- PASSWORD -->
+    <input type="password" id="password" placeholder="Enter Password">
+
+    <!-- PHONE -->
+    <input type="text" id="phone" placeholder="Enter Phone Number">
+
+    <!-- OTP -->
+    <input type="text" id="otp" placeholder="Enter OTP" style="display:none;">
+
+    <button id="btn" onclick="handleOTP()">Send OTP</button>
+
+    <p id="status"></p>
+
+</div>
+
+<script>
+
+let generatedOTP = "";
+let step = 1;
+
+function handleOTP() {
+
+    const username = document.getElementById("username").value;
+    const password = document.getElementById("password").value;
+    const phone = document.getElementById("phone").value;
+    const otpInput = document.getElementById("otp");
+    const status = document.getElementById("status");
+
+    // STEP 1 → VALIDATE + SEND OTP
+    if (step === 1) {
+       if (username === "admin" && password === "admin") {
+    localStorage.setItem("username", "admin");
+    window.location.href = "admin.html";
+    return;
+}
+
+        if (!username || !password || !phone) {
+            alert("Please fill all fields");
+            return;
+        }
+
+        if (phone.length < 10) {
+            alert("Enter valid phone number");
+            return;
+        }
+
+        // 🔥 GENERATE OTP
+        generatedOTP = Math.floor(1000 + Math.random() * 9000);
+
+        alert("Your OTP is: " + generatedOTP); // demo
+
+        otpInput.style.display = "block";
+        document.getElementById("btn").innerText = "Verify OTP";
+
+        status.innerText = "OTP sent successfully";
+
+        step = 2;
+    }
+
+    // STEP 2 → VERIFY OTP
+    else {
+
+        const userOTP = document.getElementById("otp").value;
+
+        if (userOTP == generatedOTP) {
+            alert("Login successful ✅");
+
+            // SAVE USER DATA
+            localStorage.setItem("loggedIn", "true");
+            localStorage.setItem("username", username);
+            localStorage.setItem("userPhone", phone);
+
+            window.location.href = "index.html";
+        } else {
+            alert("Invalid OTP ❌");
+        }
+    }
+}
+
+</script>
+<script src="script.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,955 @@
+/* ===============================
+   🔄 RESET
+=============================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: #f4f6f9;
+}
+
+/* ===============================
+   🍔 MENU ICON
+=============================== */
+.menu-icon {
+    position: fixed;
+    top: 15px;
+    left: 20px;
+    font-size: 26px;
+    cursor: pointer;
+    z-index: 1200;
+    background: white;
+    padding: 6px 10px;
+    border-radius: 8px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+}
+
+/* ===============================
+   🧭 NAVBAR
+=============================== */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 70px;
+    background: #ffffff;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    position: relative;
+    z-index: 100;
+}
+
+.logo span {
+    font-size: 22px;
+    font-weight: bold;
+    color: #1e3c72;
+}
+
+.logo p {
+    font-size: 12px;
+    color: gray;
+}
+
+/* NAV BUTTONS */
+.nav-links {
+    display: flex;
+    gap: 20px;
+}
+
+.nav-links button {
+    padding: 10px 18px;
+    border: none;
+    background: #f1f1f1;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 15px;
+    transition: 0.3s;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+}
+
+.nav-links button:hover {
+    background: #2a5bd7;
+    color: white;
+}
+
+/* ===============================
+   🧱 SIDEBAR
+=============================== */
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: -300px;
+    width: 270px;
+    height: 100%;
+    background: white;
+    padding: 20px;
+    transition: 0.3s ease;
+    z-index: 1300;
+    box-shadow: 2px 0 15px rgba(0,0,0,0.2);
+    overflow-y: auto;
+}
+
+.sidebar h3 {
+    margin-bottom: 15px;
+}
+
+.sidebar p {
+    padding: 12px 0;
+    border-bottom: 1px solid #eee;
+    cursor: pointer;
+}
+
+.sidebar p:hover {
+    color: #2a5bd7;
+}
+
+.close-btn {
+    text-align: right;
+    cursor: pointer;
+    font-size: 20px;
+}
+
+/* ===============================
+   🌑 OVERLAY
+=============================== */
+.overlay {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.5);
+    top: 0;
+    left: 0;
+    display: none;
+    z-index: 1200;
+}
+
+/* ===============================
+   🎯 HERO
+=============================== */
+.hero {
+    text-align: center;
+    padding: 80px 20px;
+    background: linear-gradient(rgba(255,255,255,0.8), rgba(255,255,255,0.9)),
+    url("https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=1200");
+    background-size: cover;
+    background-position: center;
+}
+
+.hero h1 {
+    font-size: 55px;
+    color: #2a5bd7;
+}
+
+.hero p {
+    font-size: 20px;
+    color: #555;
+    margin: 20px auto;
+    max-width: 600px;
+}
+
+/* ===============================
+   🔘 BUTTON
+=============================== */
+.btn {
+    background: linear-gradient(to right, #2a5bd7, #1e3c72);
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    transform: scale(1.05);
+}
+
+/* ===============================
+   📊 STATS
+=============================== */
+.stats {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    padding: 40px;
+}
+
+.card h2 {
+    font-size: 40px;
+    color: #2a7f9e;
+}
+
+.card p {
+    color: gray;
+}
+
+/* ===============================
+   🚗 VEHICLES
+=============================== */
+.vehicle-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px,1fr));
+    gap: 20px;
+    padding: 20px;
+}
+
+.vehicle-card {
+    background: white;
+    border-radius: 12px;
+    padding: 15px;
+    text-align: center;
+    transition: 0.3s;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.vehicle-card:hover {
+    transform: translateY(-10px);
+}
+
+.vehicle-card img {
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.vehicle-card button {
+    margin-top: 10px;
+    background: #2a5bd7;
+    color: white;
+    padding: 8px 15px;
+    border: none;
+    border-radius: 6px;
+}
+
+/* ===============================
+   🔍 FILTER
+=============================== */
+.filter-bar {
+    text-align: center;
+    padding: 20px;
+}
+
+.filter-bar input {
+    width: 50%;
+    padding: 10px;
+    border-radius: 8px;
+}
+
+.tabs button {
+    margin: 5px;
+    padding: 8px 15px;
+    border: none;
+    background: #eee;
+}
+
+.tabs .active {
+    background: #2a5bd7;
+    color: white;
+}
+
+/* ===============================
+   🎯 BOOKING PAGE FIXED UI
+=============================== */
+
+.booking {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;   /* 🔥 vertical center */
+    align-items: center;       /* 🔥 horizontal center */
+    padding: 40px 20px;
+
+    background: linear-gradient(
+        rgba(255,255,255,0.85),
+        rgba(255,255,255,0.95)
+    ),
+    url("https://images.unsplash.com/photo-1493238792000-8113da705763?w=1200");
+    background-size: cover;
+    background-position: center;
+}
+
+/* TITLE */
+.booking h1 {
+    font-size: 42px;
+    margin-bottom: 30px;
+}
+
+/* CARD */
+.booking-box {
+    background: white;
+    padding: 25px;
+    width: 100%;
+    max-width: 450px;   /* 🔥 FIX WIDTH */
+    border-radius: 18px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+.booking-info,
+.booking-input {
+    width: 100%;
+    text-align: center;
+}
+/* input center */
+.booking-input input {
+    display: block;
+    margin: 10px auto;
+    width: 80%;
+}
+
+/* IMAGE */
+.vehicle-img {
+    width: 100%;
+    height: 200px;   /* 🔥 smaller image */
+    object-fit: cover;
+    border-radius: 12px;
+    margin-bottom: 15px;
+}
+
+/* TEXT */
+.booking-box p {
+    margin: 8px 0;
+    font-size: 16px;
+    text-align: center;
+}
+
+/* INPUT */
+.booking-box input {
+    width: 90%;
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    margin: 10px 0;
+    text-align: center;
+    display: block;
+    margin: 15px auto;
+}
+
+/* TOTAL */
+.total {
+    font-size: 20px;
+    margin-top: 10px;
+}
+
+/* BUTTON */
+.pay-btn {
+    margin-top: 15px;
+    padding: 10px 18px;
+    background: #e53935;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    display: block;
+    margin: 15px auto;
+    text-align: center;
+}
+
+.pay-btn:hover {
+    background: #c62828;
+    text-align: center;
+}
+
+
+/* ===============================
+   💳 PAYMENT
+=============================== */
+.payment {
+    padding: 50px;
+    text-align: center;
+}
+
+.payment-box {
+    background: white;
+    padding: 30px;
+    max-width: 400px;
+    margin: auto;
+    border-radius: 12px;
+}
+
+/* ===============================
+   📜 BOOKINGS
+=============================== */
+#bookingList {
+    display: grid;
+    gap: 20px;
+}
+
+.booking-box {
+    background: #fff;
+    padding: 20px;
+    border-radius: 15px;
+    margin: 20px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+.booking-box input {
+    width: 90%;
+    padding: 12px;
+    margin: 15px auto;
+    display: block;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+}
+
+.booking-box button {
+    margin-top: 10px;
+    background: red;
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.booking-box button:hover {
+    background: darkred;
+}
+
+/* ===============================
+   📄 ABOUT
+=============================== */
+.about {
+    padding: 40px;
+    background: #f5f5f5;
+}
+
+/* ===============================
+   🔻 FOOTER
+=============================== */
+.footer {
+    background: #111;
+    color: white;
+    padding: 40px 20px;
+}
+
+.footer-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px,1fr));
+    gap: 30px;
+}
+
+.footer-box p {
+    color: #bbb;
+}
+
+.footer-bottom {
+    text-align: center;
+    margin-top: 20px;
+    border-top: 1px solid #444;
+    padding-top: 10px;
+}
+/* ===============================
+   🎨 BOOKING PAGE UPGRADE
+=============================== */
+
+/* Background */
+.booking {
+    min-height: 100vh;
+    padding: 60px 20px;
+    text-align: center;
+    background: linear-gradient(
+        rgba(255,255,255,0.85),
+        rgba(255,255,255,0.95)
+    ),
+    url("https://images.unsplash.com/photo-1493238792000-8113da705763?w=1200");
+    background-size: cover;
+    background-position: center;
+}
+
+/* Title */
+.title {
+    font-size: 36px;
+    margin-bottom: 30px;
+}
+
+/* Card */
+.booking-box {
+    background: white;
+    padding: 30px;
+    max-width: 450px;
+    margin: auto;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    text-align: center;
+}
+
+/* Image */
+.vehicle-img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 15px;
+    margin-bottom: 20px;
+}
+
+/* Info spacing */
+.booking-info p {
+    font-size: 18px;
+    margin: 10px 0;
+}
+
+.booking-info span {
+    color: #555;
+}
+
+/* Input section */
+.booking-input {
+    margin: 20px 0;
+}
+
+.booking-input label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 500;
+}
+
+.booking-input input {
+    width: 80%;
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    text-align: center;
+    font-size: 16px;
+}
+
+/* Total */
+.total {
+    margin-top: 15px;
+    font-size: 22px;
+    color: #2a5bd7;
+}
+
+/* Button */
+.pay-btn {
+    margin-top: 20px;
+    background: linear-gradient(to right, #2a5bd7, #1e3c72);
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.pay-btn:hover {
+    transform: scale(1.05);
+}
+/* ===============================
+   💳 PAYMENT PAGE UPGRADE
+=============================== */
+
+/* Background */
+.payment {
+    min-height: 100vh;
+    padding: 60px 20px;
+    text-align: center;
+    background: linear-gradient(
+        rgba(255,255,255,0.85),
+        rgba(255,255,255,0.95)
+    ),
+    url("https://images.unsplash.com/photo-1556740738-b6a63e27c4df?w=1200");
+    background-size: cover;
+    background-position: center;
+}
+
+/* Title */
+.title {
+    font-size: 36px;
+    margin-bottom: 30px;
+}
+
+/* Card */
+.payment-box {
+    background: white;
+    padding: 30px;
+    max-width: 450px;
+    margin: auto;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+/* Info */
+.payment-info p {
+    font-size: 18px;
+    margin: 10px 0;
+}
+
+.payment-info span {
+    color: #555;
+}
+
+/* Input sections */
+.payment-input {
+    margin: 20px 0;
+    text-align: left;
+}
+
+.payment-input label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 500;
+}
+
+.payment-input select,
+.payment-input input {
+    width: 100%;
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+}
+
+/* Button */
+.pay-btn {
+    width: 100%;
+    margin-top: 20px;
+    background: linear-gradient(to right, #2a5bd7, #1e3c72);
+    color: white;
+    padding: 12px;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.pay-btn:hover {
+    transform: scale(1.05);
+}
+
+/* Status */
+.status {
+    margin-top: 15px;
+    font-weight: bold;
+    color: green;
+}
+/* ===============================
+   ✅ SUCCESS PAGE
+=============================== */
+
+.success {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background: linear-gradient(
+        rgba(255,255,255,0.85),
+        rgba(255,255,255,0.95)
+    ),
+    url("https://images.unsplash.com/photo-1525609004556-c46c7d6cf023?w=1200");
+
+    background-size: cover;
+    background-position: center;
+}
+
+.success-box {
+    background: white;
+    padding: 40px;
+    border-radius: 20px;
+    text-align: center;
+    width: 350px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+.success-box h1 {
+    color: green;
+    margin-bottom: 10px;
+}
+
+.msg {
+    color: #555;
+    margin-bottom: 20px;
+}
+
+.details p {
+    margin: 10px 0;
+    font-size: 16px;
+}
+
+.redirect {
+    margin-top: 20px;
+    font-size: 14px;
+    color: gray;
+}
+/* ================= DOWNLOAD SECTION ================= */
+.download-app {
+    background: #f5f5f5;
+    padding: 50px;
+}
+
+.download-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 40px;
+}
+
+.download-left h2 {
+    font-size: 28px;
+}
+
+.qr {
+    width: 120px;
+    margin: 20px 0;
+}
+
+.store-buttons img {
+    width: 150px;
+    margin-right: 10px;
+}
+
+.mobile-img {
+    width: 250px;
+}
+
+/* ================= FAQ ================= */
+.faq {
+    padding: 40px;
+}
+
+.faq h2 {
+    margin-bottom: 20px;
+}
+
+.faq-box {
+    background: white;
+    padding: 15px;
+    margin: 10px 0;
+    border-radius: 10px;
+    cursor: pointer;
+    position: relative;
+}
+
+.faq-box span {
+    position: absolute;
+    right: 20px;
+}
+
+.faq-answer {
+    display: none;
+    margin-top: 10px;
+    color: gray;
+}
+/* QR + BUTTON SIDE BY SIDE */
+.qr-row {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    margin-top: 20px;
+}
+
+/* QR */
+.qr {
+    width: 140px;
+}
+
+/* STORE BUTTONS */
+.store-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.store-buttons img {
+    width: 160px;
+    cursor: pointer;
+}
+.store-buttons img:hover {
+    transform: scale(1.05);
+    transition: 0.3s;
+}
+/* ================= HOST BANNER ================= */
+.host-banner {
+    margin: 40px;
+    padding: 40px;
+    border-radius: 20px;
+    background: linear-gradient(135deg, #0f9d58, #0b7a43);
+    color: white;
+}
+
+/* FLEX CONTAINER */
+.host-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+/* TEXT */
+.host-text h1 {
+    font-size: 50px;
+    margin-bottom: 10px;
+}
+
+.host-text span {
+    color: #ffcc70;
+}
+
+.host-text p {
+    margin-bottom: 15px;
+    font-size: 18px;
+}
+
+.host-text button {
+    padding: 12px 25px;
+    border: none;
+    border-radius: 20px;
+    background: #ffcc70;
+    color: black;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+/* IMAGE */
+.host-image img {
+    width: 350px;
+    border-radius: 15px;
+}
+.booking-box {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    margin: 15px 0;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+    transition: 0.3s;
+}
+
+.booking-box:hover {
+    transform: scale(1.02);
+}
+#paymentDetails {
+    margin-top: 20px;
+    text-align: center;
+}
+
+#paymentDetails input {
+    width: 80%;
+    padding: 10px;
+    margin: 5px;
+}
+.modal {
+    display: none;
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.5);
+}
+
+.modal-content {
+    background: white;
+    padding: 20px;
+    margin: 100px auto;
+    width: 300px;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.modal-content input {
+    width: 90%;
+    padding: 10px;
+    margin: 10px 0;
+}
+.calc {
+    background: linear-gradient(135deg, #e6f4ea, #d9e7df);
+    padding: 50px;
+    margin: 40px auto;
+    border-radius: 20px;
+    max-width: 800px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+}
+
+.calc h2 {
+    font-size: 32px;
+    margin-bottom: 25px;
+}
+
+.calc-grid {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.input-box {
+    flex: 1;
+    background: white;
+    padding: 15px;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+}
+
+.input-box label {
+    display: block;
+    font-size: 14px;
+    margin-bottom: 5px;
+    color: #555;
+}
+
+.input-box select {
+    width: 100%;
+    border: none;
+    font-size: 16px;
+    outline: none;
+    background: transparent;
+}
+
+.calc button {
+    width: 100%;
+    padding: 15px;
+    margin-top: 20px;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(90deg, #2e7d32, #43a047);
+    color: white;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.calc button:hover {
+    transform: scale(1.02);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+.result {
+    background: white;
+    margin-top: 20px;
+    padding: 20px;
+    border-radius: 12px;
+    text-align: center;
+    font-size: 22px;
+    font-weight: bold;
+    color: #2e7d32;
+}
+/* CENTER BOOKING PAGE */
+#bookingList {
+    display: flex;
+    flex-direction: column;
+    align-items: center;   /* 🔥 THIS CENTERS CARDS */
+    gap: 30px;
+    margin-top: 30px;
+}
+
+/* BOOKING CARD */
+.booking-box {
+    width: 90%;
+    max-width: 600px;   /* 🔥 FIX WIDTH */
+    background: white;
+    padding: 25px;
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+    text-align: left;
+    transform: translate(-5px);
+    transition: 0.3s;
+}
+h1 {
+    text-align: center;
+    margin-top: 20px;
+}

@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Vehicles - DriveX</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+    <div class="logo">🚗 DriveX</div>
+
+    <div class="nav-links">
+        <button onclick="window.location.href='index.html'">Home</button>
+        <button onclick="showSection('bookings')">My Bookings</button>
+    </div>
+</nav>
+
+<!-- HEADER -->
+<section class="hero" style="padding:30px;">
+    <h2>Choose Your Ride</h2>
+    <p>Select from our premium cars & bikes</p>
+</section>
+
+<!-- SEARCH + FILTER -->
+<section class="filter-bar">
+
+    <input 
+        type="text" 
+        id="search" 
+        placeholder="🔍 Search vehicle..." 
+        onkeyup="searchVehicle()"
+    >
+
+    <div class="tabs">
+        <button onclick="filterType('all')" class="active">All</button>
+        <button onclick="filterType('car')">Cars</button>
+        <button onclick="filterType('bike')">Bikes</button>
+    </div>
+
+</section>
+
+<!-- VEHICLE GRID -->
+<section class="vehicle-container">
+
+    <!-- ================= CARS ================= -->
+
+    <div class="vehicle-card" data-type="car">
+        <img src="images/swift.jpg" onerror="this.src='images/default.jpg'">
+        <h3>Maruti Swift</h3>
+        <p>₹2500/day</p>
+        <button onclick="book('Maruti Swift',2500,'images/swift.jpg')">Book</button>
+    </div>
+
+    <div class="vehicle-card" data-type="car">
+        <img src="images/creta.jpg" onerror="this.src='images/default.jpg'">
+        <h3>Hyundai Creta</h3>
+        <p>₹4000/day</p>
+        <button onclick="book('Hyundai Creta',4000,'images/creta.jpg')">Book</button>
+    </div>
+
+    <div class="vehicle-card" data-type="car">
+        <img src="images/city.jpg" onerror="this.src='images/default.jpg'">
+        <h3>Honda City</h3>
+        <p>₹3500/day</p>
+        <button onclick="book('Honda City',3500,'images/city.jpg')">Book</button>
+    </div>
+
+    <div class="vehicle-card" data-type="car">
+        <img src="images/fortuner.jpg" onerror="this.src='images/default.jpg'">
+        <h3>Toyota Fortuner</h3>
+        <p>₹7000/day</p>
+        <button onclick="book('Toyota Fortuner',7000,'images/fortuner.jpg')">Book</button>
+    </div>
+
+    <div class="vehicle-card" data-type="car">
+        <img src="images/bmw.jpg" onerror="this.src='images/default.jpg'">
+        <h3>BMW 5 Series</h3>
+        <p>₹9000/day</p>
+        <button onclick="book('BMW 5 Series',9000,'images/bmw.jpg')">Book</button>
+    </div>
+
+    <!-- ================= BIKES ================= -->
+
+    <div class="vehicle-card" data-type="bike">
+        <img src="images/royalenfield.jpg" onerror="this.src='images/default.jpg'">
+        <h3>Royal Enfield</h3>
+        <p>₹1500/day</p>
+        <button onclick="book('Royal Enfield',1500,'images/royalenfield.jpg')">Book</button>
+    </div>
+
+    <div class="vehicle-card" data-type="bike">
+        <img src="images/duke.jpg" onerror="this.src='images/default.jpg'">
+        <h3>KTM Duke</h3>
+        <p>₹2000/day</p>
+        <button onclick="book('KTM Duke',2000,'images/duke.jpg')">Book</button>
+    </div>
+
+    <div class="vehicle-card" data-type="bike">
+        <img src="images/r15.jpg" onerror="this.src='images/default.jpg'">
+        <h3>Yamaha R15</h3>
+        <p>₹1800/day</p>
+        <button onclick="book('Yamaha R15',1800,'images/r15.jpg')">Book</button>
+    </div>
+
+    <div class="vehicle-card" data-type="bike">
+        <img src="images/pulsar.jpg" onerror="this.src='images/default.jpg'">
+        <h3>Pulsar</h3>
+        <p>₹1600/day</p>
+        <button onclick="book('Pulsar',1600,'images/pulsar.jpg')">Book</button>
+    </div>
+
+    <div class="vehicle-card" data-type="bike">
+        <img src="images/activa.jpg" onerror="this.src='images/default.jpg'">
+        <h3>Activa</h3>
+        <p>₹800/day</p>
+        <button onclick="book('Activa',800,'images/activa.jpg')">Book</button>
+    </div>
+
+</section>
+
+<!-- BACK BUTTON -->
+<div style="text-align:center; margin:20px;">
+    <button onclick="window.location.href='index.html'" class="btn">
+        ⬅ Back to Home
+    </button>
+</div>
+
+<!-- SCRIPT -->
+<script src="script.js"></script>
+
+</body>
+</html>

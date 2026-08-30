@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Payment - DriveX</title>
+
+<link rel="stylesheet" href="style.css">
+
+<style>
+.payment-box {
+    max-width: 400px;
+    margin: auto;
+    padding: 20px;
+    background: #fff;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+#paymentDetails {
+    margin-top: 15px;
+    text-align: center;
+}
+
+#paymentDetails input {
+    width: 90%;
+    padding: 10px;
+    margin: 5px 0;
+}
+
+.pay-btn {
+    width: 100%;
+    padding: 12px;
+    background: #1e3c72;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    margin-top: 15px;
+    cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+    <div class="logo">🚗 DriveX</div>
+</nav>
+
+<!-- PAYMENT SECTION -->
+<section class="payment">
+
+    <h2 class="title">Secure Payment</h2>
+
+    <div class="payment-box">
+
+        <!-- VEHICLE INFO -->
+        <div class="payment-info">
+            <p><strong>Vehicle:</strong> <span id="vehicle"></span></p>
+            <p><strong>Total Amount:</strong> ₹<span id="amount"></span></p>
+        </div>
+
+        <!-- PAYMENT METHOD -->
+        <h3>Select Payment Method</h3>
+
+        <div class="payment-input">
+            <select id="method" onchange="showPaymentDetails(this.value)">
+                <option value="">Select Method</option>
+                <option value="UPI">UPI</option>
+                <option value="Card">Credit/Debit Card</option>
+            </select>
+        </div>
+
+        <!-- DYNAMIC DETAILS -->
+        <div id="paymentDetails"></div>
+
+        <!-- PAY BUTTON -->
+        <button id="payBtn" class="pay-btn">Pay Now</button>
+
+        <p id="status" class="status"></p>
+
+    </div>
+
+</section>
+
+<!-- MAIN SCRIPT -->
+<script src="script.js"></script>
+
+<!-- PAGE LOGIC -->
+<script>
+
+// ===============================
+// LOAD DATA FROM URL
+// ===============================
+const params = new URLSearchParams(window.location.search);
+
+const name = params.get("name");
+const total = params.get("total");
+
+document.getElementById("vehicle").innerText = name || "";
+document.getElementById("amount").innerText = total || 0;
+
+// ===============================
+// SHOW PAYMENT DETAILS
+// ===============================
+function showPaymentDetails(method) {
+    const container = document.getElementById("paymentDetails");
+
+    if (method === "UPI") {
+        container.innerHTML = `
+            <h4>Pay via UPI</h4>
+            <p><b>UPI ID:</b> drivex@upi</p>
+            <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=drivex@upi">
+            <p>Scan & pay using any UPI app</p>
+        `;
+    }
+
+    else if (method === "Card") {
+        container.innerHTML = `
+            <h4>Enter Card Details</h4>
+            <input type="text" placeholder="Card Number">
+            <input type="text" placeholder="Card Holder Name">
+            <input type="text" placeholder="Expiry Date">
+            <input type="password" placeholder="CVV">
+        `;
+    }
+
+    else {
+        container.innerHTML = "";
+    }
+}
+
+// ===============================
+// PAYMENT ACTION
+// ===============================
+document.getElementById("payBtn").addEventListener("click", () => {
+
+    const selectedMethod = document.getElementById("method").value;
+
+    if (!selectedMethod) {
+        alert("Please select payment method");
+        return;
+    }
+
+    // Call backend through App
+    App.completePayment(selectedMethod);
+
+    document.getElementById("status").innerText = "Processing payment...";
+});
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>My Bookings - DriveX</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+    <div class="logo">🚗 DriveX</div>
+
+    <div class="nav-links">
+        <button onclick="window.location.href='index.html'">Home</button>
+        <button onclick="window.location.href='vehicles.html'">Vehicles</button>
+    </div>
+</nav>
+
+<!-- TITLE -->
+<h2 style="text-align:center; margin-top:20px;">My Bookings</h2>
+
+<!-- BACK BUTTON -->
+<div style="text-align:center; margin:10px;">
+    <button onclick="window.location.href='index.html'" class="btn">
+        ⬅ Back to Home
+    </button>
+</div>
+
+<!-- BOOKINGS LIST -->
+<div id="bookingList" class="booking-container"></div>
+
+<!-- EMPTY STATE -->
+<div id="noBooking" style="text-align:center; display:none; margin-top:30px;">
+    <h3>No bookings yet 🚫</h3>
+    <p>Book your first vehicle now!</p>
+    <button onclick="window.location.href='vehicles.html'" class="btn">
+        Browse Vehicles
+    </button>
+</div>
+
+<!-- SCRIPT -->
+<script src="script.js"></script>
+
+<script>
+// Load bookings when page opens
+document.addEventListener("DOMContentLoaded", () => {
+
+    const bookings = JSON.parse(localStorage.getItem("bookings")) || [];
+    const container = document.getElementById("bookingList");
+    const empty = document.getElementById("noBooking");
+
+    if (bookings.length === 0) {
+        empty.style.display = "block";
+        return;
+    }
+
+    container.innerHTML = bookings.map(b => `
+        <div class="booking-box">
+            <h3>${b.vehicle}</h3>
+            <p><strong>Amount:</strong> ₹${b.amount}</p>
+            <p><strong>Payment:</strong> ${b.method}</p>
+            <p><strong>Date:</strong> ${b.date}</p>
+            <button onclick="deleteBooking('${b.id}')">Delete</button>
+            
+        </div>
+    `).join("");
+});
+</script>
+
+</body>
+</html>

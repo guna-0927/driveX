@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DriveX</title>
+
+<link rel="stylesheet" href="./style.css">
+<span id="username" style="display:none;"></span>
+
+<script>
+// 🔐 LOGIN CHECK
+if (!localStorage.getItem("loggedIn")) {
+    window.location.href = "auth.html";
+}
+</script>
+
+<style>
+.overlay {
+    position: fixed;
+    display: none;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.5);
+    top: 0;
+    left: 0;
+    z-index: 999;
+}
+</style>
+</head>
+
+<body>
+
+<!-- ================= SIDEBAR ================= -->
+<div id="sidebar" class="sidebar">
+
+    <div class="close-btn" onclick="toggleMenu()">✖</div>
+
+    <h3>Menu</h3>
+    <hr>
+
+    <p onclick="showSection('home'); toggleMenu()">🏠 Home</p>
+    <p onclick="goToVehicles()">🚗 Vehicles</p>
+    <p onclick="showSection('bookings'); toggleMenu()">📜 My Bookings</p>
+
+    <hr>
+
+    <p onclick="goToHost()">Become a Host</p>
+    <p>Investor Relations</p>
+    <p>Help & Support</p>
+
+    <hr>
+
+    <p onclick="logout()">🚪 Logout</p>
+
+</div>
+
+<!-- OVERLAY -->
+<div id="overlay" class="overlay" onclick="toggleMenu()"></div>
+
+<!-- ================= NAVBAR ================= -->
+<div class="menu-icon" onclick="toggleMenu()">☰</div>
+
+<nav class="navbar">
+    <div class="logo">
+        <span>DriveX</span>
+        <p>PREMIUM RENTALS</p>
+    </div>
+
+    <div class="nav-links">
+        <button onclick="showSection('home')">Home</button>
+        <button onclick="goToVehicles()">Vehicles</button>
+        <button onclick="showSection('bookings')">My Bookings</button>
+    </div>
+
+    <button onclick="logout()">Logout</button>
+</nav>
+
+<!-- ================= HOME ================= -->
+<main id="home-section">
+
+    <!-- HERO -->
+    <section class="hero">
+        <h1>Drive Your Dreams</h1>
+        <p>Experience freedom on wheels with our premium fleet of vehicles.</p>
+        <button class="btn" onclick="goToVehicles()">Browse Vehicles</button>
+    </section>
+
+    <!-- STATS -->
+    <section class="stats">
+        <div class="card">
+            <h2>500+</h2>
+            <p>VEHICLES</p>
+        </div>
+
+        <div class="card">
+            <h2>50K+</h2>
+            <p>HAPPY CUSTOMERS</p>
+        </div>
+
+        <div class="card">
+            <h2>100+</h2>
+            <p>CITIES</p>
+        </div>
+    </section>
+
+    <!-- CATEGORY -->
+    <section class="category">
+        <h2>Browse by Category</h2>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="about">
+        <h2>About Us</h2>
+        <p>
+            Founded in 2023, DriveX is a modern vehicle rental platform that connects users 
+            with premium cars and bikes at affordable prices.
+        </p>
+    </section>
+
+</main>
+
+<!-- ================= BOOKINGS ================= -->
+<section id="bookingsSection" class="bookings" style="display:none;">
+
+    <h2 style="text-align:center;">My Bookings</h2>
+
+    <button onclick="showSection('home')" class="btn">⬅ Back to Home</button>
+
+    <div id="bookingList"></div>
+
+</section>
+
+<!-- ================= DOWNLOAD APP ================= -->
+<section class="download-app">
+
+    <div class="download-container">
+
+        <div class="download-left">
+            <h2>Download The DriveX App</h2>
+            <p>Scan the QR code and get the mobile app!</p>
+
+            <div class="qr-row">
+                <img src="images/codeqr.jpeg" class="qr">
+
+                <div class="store-buttons">
+                    <img src="images/playstore.png">
+                    <img src="images/appstore.png">
+                </div>
+            </div>
+        </div>
+
+        <div class="download-right">
+            <img src="images/mobile.png" class="mobile-img">
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ================= HOST BANNER ================= -->
+<section class="host-banner">
+
+    <div class="host-container">
+
+        <div class="host-text">
+            <h1>Become a <span>Host</span></h1>
+            <p>Start your business with DriveX!</p>
+            <button>Join Now</button>
+        </div>
+
+        <div class="host-image">
+            <img src="images/host.png">
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ================= FAQ ================= -->
+<section class="faq">
+
+    <h2>PLANNING YOUR CAR RENTAL? CHECK OUR FAQS</h2>
+
+    <div class="faq-box" onclick="toggleFAQ(this)">
+        What is the minimum age to rent a self-drive car?
+        <span>▼</span>
+        <p class="faq-answer">Minimum age is 18 years with valid license.</p>
+    </div>
+
+    <div class="faq-box" onclick="toggleFAQ(this)">
+        Can I rent without a driving license?
+        <span>▼</span>
+        <p class="faq-answer">No, a valid driving license is required.</p>
+    </div>
+
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer class="footer">
+
+    <div class="footer-container">
+
+        <div class="footer-box">
+            <h3>DriveX</h3>
+            <p>Smart vehicle rental platform across cities.</p>
+        </div>
+
+        <div class="footer-box">
+            <h3>Company</h3>
+            <p>About Us</p>
+            <p>Privacy Policy</p>
+            <p>Terms</p>
+            <p>FAQ</p>
+        </div>
+
+        <div class="footer-box">
+            <h3>Contact</h3>
+            <p>📍 Guwahati, India</p>
+            <p>📞 +91 9876543210</p>
+            <p>✉ drivex@gmail.com</p>
+        </div>
+
+        <div class="footer-box">
+            <h3>Follow</h3>
+            <div class="social-icons">
+                <span>📘</span>
+                <span>📸</span>
+                <span>🐦</span>
+                <span>🔗</span>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        <p>© 2026 DriveX. All rights reserved.</p>
+    </div>
+
+</footer>
+
+<!-- ================= SCRIPT ================= -->
+<script src="script.js"></script>
+
+</body>
+</html>

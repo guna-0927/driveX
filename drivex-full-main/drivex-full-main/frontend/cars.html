@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Cars - DriveX</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+    <div class="logo">🚗 DriveX</div>
+
+    <div class="nav-links">
+        <button onclick="showSection('home')">Home</button>
+        <button onclick="goToVehicles()">Vehicles</button>
+    </div>
+</nav>
+
+<!-- TITLE -->
+<h2 style="text-align:center; margin-top:20px;">Available Cars</h2>
+
+<!-- SEARCH -->
+<div class="filter-bar">
+    <input type="text" id="search" placeholder="Search car..." onkeyup="searchVehicle()">
+</div>
+
+<!-- VEHICLE GRID -->
+<div class="vehicle-container">
+
+    <div class="vehicle-card" data-type="car">
+        <img src="images/swift.jpg" onerror="this.src='images/default.jpg'">
+        <h3>Maruti Swift</h3>
+        <p>₹2500/day</p>
+        <button onclick="book('Maruti Swift',2500,'images/swift.jpg')">Book</button>
+    </div>
+
+    <div class="vehicle-card" data-type="car">
+        <img src="images/creta.jpg" onerror="this.src='images/default.jpg'">
+        <h3>Hyundai Creta</h3>
+        <p>₹4000/day</p>
+        <button onclick="book('Hyundai Creta',4000,'images/creta.jpg')">Book</button>
+    </div>
+
+    <div class="vehicle-card" data-type="car">
+        <img src="images/city.jpg" onerror="this.src='images/default.jpg'">
+        <h3>Honda City</h3>
+        <p>₹3500/day</p>
+        <button onclick="book('Honda City',3500,'images/city.jpg')">Book</button>
+    </div>
+
+    <div class="vehicle-card" data-type="car">
+        <img src="images/fortuner.jpg" onerror="this.src='images/default.jpg'">
+        <h3>Toyota Fortuner</h3>
+        <p>₹7000/day</p>
+        <button onclick="book('Toyota Fortuner',7000,'images/fortuner.jpg')">Book</button>
+    </div>
+
+    <div class="vehicle-card" data-type="car">
+        <img src="images/bmw.jpg" onerror="this.src='images/default.jpg'">
+        <h3>BMW 5 Series</h3>
+        <p>₹9000/day</p>
+        <button onclick="book('BMW 5 Series',9000,'images/bmw.jpg')">Book</button>
+    </div>
+
+</div>
+
+<!-- BACK BUTTON -->
+<div style="text-align:center; margin:20px;">
+    <button onclick="goToVehicles()" class="btn">⬅ Back to Vehicles</button>
+</div>
+
+<!-- SCRIPT -->
+<script src="script.js"></script>
+
+</body>
+</html>
